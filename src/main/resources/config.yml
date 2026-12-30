@@ -1,0 +1,16 @@
+# NexoNoteblock configuration
+# Recommended: set block-updates.disable-noteblock-updates: true in Paper's config/paper-global.yml
+# so vanilla note blocks permanently stay at harp/0/false with zero Nexo custom-block state overlap.
+enabled: true
+
+# Sound playback volume on SoundCategory.RECORDS (vanilla NoteBlock volume is 3.0 = 48-block audible radius).
+sound-volume: 3.0
+
+# Optional known vanilla note block locations, e.g. {world: world, x: 10, y: 70, z: 25}.
+# In isolated mode, any non-default or previously drifted BlockData at these coordinates is automatically
+# migrated to chunk PDC and reset to harp/0/false when the chunk loads.
+legacy-locations: []
+
+# Fallback settings used ONLY when Paper's block-updates.disable-noteblock-updates is left false.
+fallback:
+  automatic-redstone: true

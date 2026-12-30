@@ -1,0 +1,19 @@
+name: NexoNoteblock
+version: '${release}'
+main: ink.ziip.hammer.nexonoteblock.NexoNoteblockPlugin
+api-version: '1.21.4'
+folia-supported: true
+authors: [ EterLzb ]
+description: State-isolated vanilla note block physics, redstone music and TNT duplicator compatibility for Nexo.
+depend:
+  - Nexo
+commands:
+  nexonoteblock:
+    description: Check status or reload NexoNoteblock configuration.
+    aliases: [ nnb ]
+    usage: /<command> <status|reload>
+    permission: nexonoteblock.admin
+permissions:
+  nexonoteblock.admin:
+    description: Allows checking status and reloading NexoNoteblock.
+    default: op
