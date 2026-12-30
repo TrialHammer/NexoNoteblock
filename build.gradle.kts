@@ -40,20 +40,21 @@ configurations.compileOnly { extendsFrom(provided) }
 configurations.testImplementation { extendsFrom(provided) }
 
 val paperVersion = providers.gradleProperty("paperVersion").getOrElse("26.3.build.259-stable")
+val adventureVersion = if (paperVersion.startsWith("1.21.")) "4.26.1" else "5.2.0"
 val localLibs = fileTree("libs") { include("*.jar") }
 val fallbackNexoJar = file("/servers/innova/plugins/nexo-1.30.jar")
 
 dependencies {
     provided("io.papermc.paper:paper-api:$paperVersion") { isTransitive = false }
-    provided("net.kyori:adventure-api:5.2.0") { isTransitive = false }
-    provided("net.kyori:adventure-key:5.2.0") { isTransitive = false }
-    provided("net.kyori:adventure-text-serializer-legacy:5.2.0") { isTransitive = false }
-    provided("net.kyori:adventure-text-serializer-gson:5.2.0") { isTransitive = false }
-    provided("net.kyori:adventure-text-serializer-json:5.2.0") { isTransitive = false }
-    provided("net.kyori:adventure-text-serializer-commons:5.2.0") { isTransitive = false }
-    provided("net.kyori:adventure-text-serializer-plain:5.2.0") { isTransitive = false }
-    provided("net.kyori:adventure-text-minimessage:5.2.0") { isTransitive = false }
-    provided("net.kyori:adventure-text-logger-slf4j:5.2.0") { isTransitive = false }
+    provided("net.kyori:adventure-api:$adventureVersion") { isTransitive = false }
+    provided("net.kyori:adventure-key:$adventureVersion") { isTransitive = false }
+    provided("net.kyori:adventure-text-serializer-legacy:$adventureVersion") { isTransitive = false }
+    provided("net.kyori:adventure-text-serializer-gson:$adventureVersion") { isTransitive = false }
+    provided("net.kyori:adventure-text-serializer-json:$adventureVersion") { isTransitive = false }
+    provided("net.kyori:adventure-text-serializer-commons:$adventureVersion") { isTransitive = false }
+    provided("net.kyori:adventure-text-serializer-plain:$adventureVersion") { isTransitive = false }
+    provided("net.kyori:adventure-text-minimessage:$adventureVersion") { isTransitive = false }
+    provided("net.kyori:adventure-text-logger-slf4j:$adventureVersion") { isTransitive = false }
     provided("net.kyori:option:1.1.0") { isTransitive = false }
     provided("net.kyori:examination-api:1.3.0") { isTransitive = false }
     provided("net.kyori:examination-string:1.3.0") { isTransitive = false }

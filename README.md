@@ -20,6 +20,7 @@ block-updates:
 3. **免 `BARRIER` 原生邻居更新**：通过缓存的 `MethodHandle` 直接调用 Paper NMS 的 `BlockState#updateNeighbourShapes` 与 `LevelAccessor#updateNeighborsAt`（含坐标级重入保护），在不改动方块状态、不发送多余方块更新包的前提下，精确触发相邻侦测器（`ObserverBlock`）与 QC/BUD 活塞。
 4. **完整支持自激型 TNT 复制机与红石音乐**：同时追踪红石充能升降沿与上下方有效乐器变化（如活塞往复推拉下方 `TNT <-> OBSERVER`），以原版 `SoundCategory.RECORDS` 与 `3.0` 音量（48 格传播半径）播放全部 27 种乐器（含 26.3 铜号角、顶部生物头颅、自定义命名空间音效玩家头颅及 Nexo 自定义底座乐器）。
 5. **历史状态自动迁移与热重载联动**：对曾开启原版更新遗留的非默认原版音符盒（或 `legacy-locations` 指定坐标），在交互、物理更新或区块加载时自动将音高与充能迁入 PDC 并归零外观状态；监听 `NexoMechanicsRegisteredEvent`，执行 `/nexo reload` 后自动重挂载。
+6. **普通音符盒的斧头挖掘速度**：仅在隔离模式下，当主手斧头的 `minecraft:mineable/axe` 规则因缺少音符盒而回退到默认速度 1 时，按该规则的速度和玩家的 `MINING_EFFICIENCY` 临时补偿 `BLOCK_BREAK_SPEED`。不修改全服标签、工具或 Nexo 自定义方块的硬度。工具已有匹配音符盒的速度规则或自定义默认速度时跳过补偿。挖掘结束、中止、换手、切换目标、退出或重载时移除本插件的修正。
 
 若服务端未开启 `disable-noteblock-updates: true`，插件会自动进入降级防护模式并输出告警，过滤红石电路与复制机周边的 Nexo 物理/活塞拦截，同时阻止玩家右键调音落入已注册的 Nexo 变体。
 

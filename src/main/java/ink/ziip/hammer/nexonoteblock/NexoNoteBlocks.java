@@ -79,6 +79,7 @@ public final class NexoNoteBlocks implements AutoCloseable {
     private final Site[] sites;
     private final List<Hook> hooks = new ArrayList<>();
     private final Listener listener;
+    private final @Nullable VanillaNoteMining mining;
     private final Transitions transitions = new Transitions();
     private final Set<Site> updating = ConcurrentHashMap.newKeySet();
 
@@ -159,6 +160,7 @@ public final class NexoNoteBlocks implements AutoCloseable {
         this.sites = sites;
         this.automatic = automatic;
         this.isolatedMode = updatesDisabled;
+        this.mining = updatesDisabled ? new VanillaNoteMining(host) : null;
         this.soundVolume = soundVolume;
         this.noteKey = new NamespacedKey(nexo, "note");
         this.poweredKey = new NamespacedKey(nexo, "powered");
@@ -193,7 +195,8 @@ public final class NexoNoteBlocks implements AutoCloseable {
                 hook.install();
             }
             Bukkit.getPluginManager().registerEvents(listener, host);
-            if (updatesDisabled) {
+            if (mining != null) {
+                Bukkit.getPluginManager().registerEvents(mining, host);
                 normalizeConfiguredSitesInLoadedChunks();
             }
         } catch (RuntimeException | LinkageError failure) {
@@ -728,6 +731,10 @@ public final class NexoNoteBlocks implements AutoCloseable {
 
     @Override
     public void close() {
+        if (mining != null) {
+            HandlerList.unregisterAll(mining);
+            mining.close();
+        }
         if (listener != null) {
             HandlerList.unregisterAll(listener);
         }
