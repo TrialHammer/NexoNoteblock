@@ -43,7 +43,7 @@ block-updates:
 
 ## 构建与测试
 
-需要 JDK 25（编译目标 Java 21），并在 `libs/` 放入 Nexo API JAR（或存在 `/servers/innova/plugins/nexo-1.30.jar`）：
+使用 JDK 25 和仓库内的 Gradle 9.5 包装器（编译目标 Java 21），在 `libs/` 放入 Nexo 1.30 JAR（或由本地 Paper 服务端目录解析编译依赖）：
 
 ```bash
 PAPER_API_VERSION=26.3 bash scripts/build.sh
